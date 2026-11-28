@@ -58,11 +58,12 @@ test("oferta exata da Camada 1 (02/11)", () => {
 });
 
 test("a conta do valor usa preços públicos e soma mais de R$ 1.000; Planner 2027 é bônus fora da soma", () => {
-  assert.equal(VALOR.length, 3, "três linhas: Plano Anual, histórias de 2025, Emoções (21/11: Planner 2026 saiu)");
+  assert.equal(VALOR.length, 4, "quatro linhas: Plano Anual 2026, Plano Anual 2027 (28/11), histórias de 2025, Emoções");
+  assert.ok(VALOR[1].destaque && /2027/.test(VALOR[1].item) && VALOR[1].preco === 597, "Plano Anual 2027 na conta, em destaque, a R$ 597");
   assert.equal(VALOR[0].preco, 597, "Plano Anual no preço público");
-  assert.equal(VALOR[1].preco, BIBLIOTECA_2025.length * 97, "histórias de 2025 a R$ 97 cada, uma linha por história da Biblioteca");
+  assert.equal(VALOR[2].preco, BIBLIOTECA_2025.length * 97, "histórias de 2025 a R$ 97 cada, uma linha por história da Biblioteca");
   assert.ok(!VALOR.some((v) => /planner/i.test(v.item)), "Planner não entra na soma");
-  assert.ok(VALOR_TOTAL > 1000 && VALOR_TOTAL < 1100, `total fora do esperado: ${VALOR_TOTAL}`);
+  assert.ok(VALOR_TOTAL > 1600 && VALOR_TOTAL < 1700, `total fora do esperado: ${VALOR_TOTAL}`);
   assert.ok(VALOR_TOTAL / OFERTA.precoNumero > 3, "a oferta é mais de 3x mais barata que separado");
   assert.match(BONUS.nome, /Planner Ministério Infantil 2027/);
   assert.match(BONUS.texto, /ficar pronto/);

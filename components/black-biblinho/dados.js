@@ -29,6 +29,8 @@ export const OFERTA = {
 // em produção, entra de bônus quando ficar pronto e por isso fica FORA da soma.
 export const VALOR = [
   { item: "Plano Anual 2026, no formato de sempre", detalhe: "assinatura, uma história por mês", preco: 597 },
+  // 28/11 (Thali): o Plano Anual 2027 entra na conta pelo mesmo preço do formato de sempre, em destaque.
+  { item: "Plano Anual 2027, no formato de sempre", detalhe: "assinatura, uma história por mês, o ano de 2027 inteiro", preco: 597, destaque: true },
   { item: "4 histórias de 2025, uma a uma", detalhe: "R$ 97 cada pack, como vendemos hoje", preco: 388 },
   { item: "Jesus Cuida das Minhas Emoções", detalhe: "o estudo das 9 emoções", preco: 57.9 },
 ];

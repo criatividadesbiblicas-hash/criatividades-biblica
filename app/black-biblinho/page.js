@@ -404,17 +404,29 @@ export default async function BlackBiblinhoPage({ searchParams }) {
                 </div>
                 <div>
                   <h3 className="bb-letreiro bb-letreiro--ceu text-[2rem] md:text-[2.4rem]">Faça a conta.</h3>
-                  <p className="mt-3 text-[16px] font-medium leading-relaxed text-[#1d1a4f]/80 md:text-[17px]">Tudo que você acabou de ver já existe e é vendido separado, pelos preços de hoje. Somando, dá isto:</p>
+                  <p className="mt-3 text-[16px] font-medium leading-relaxed text-[#1d1a4f]/80 md:text-[17px]">Tudo que você acabou de ver, pelo preço de cada parte no formato de sempre. Somando, dá isto:</p>
                   <ul className="mt-5 divide-y-2 divide-dashed divide-[#1d1a4f]/15 rounded-[1.25rem] border-2 border-[#1d1a4f] bg-white px-5 py-1">
-                    {VALOR.map((v) => (
-                      <li key={v.item} className="flex items-baseline justify-between gap-4 py-3.5">
-                        <span>
-                          <span className="block text-[16px] font-bold text-[#1d1a4f]">{v.item}</span>
-                          <span className="block text-[13px] font-semibold text-[#4b487c]">{v.detalhe}</span>
-                        </span>
-                        <span className="shrink-0 font-display text-[1.2rem] text-[#1d1a4f]/80 tabular-nums">{moeda(v.preco)}</span>
-                      </li>
-                    ))}
+                    {VALOR.map((v) =>
+                      v.destaque ? (
+                        // 28/11 (Thali): o Plano Anual 2027 na conta, bem em destaque.
+                        <li key={v.item} className="-mx-3 my-2 flex items-center justify-between gap-4 rounded-[1rem] border-2 border-[#1d1a4f] bg-pa-sol px-4 py-3.5 shadow-[0_4px_0_#1d1a4f]" style={{ borderStyle: "solid" }}>
+                          <span>
+                            <span className="mb-1 inline-block rounded-full bg-[#f06060] px-2.5 py-0.5 font-display text-[11px] uppercase tracking-[0.08em] text-white">Também entra</span>
+                            <span className="block text-[17px] font-extrabold text-[#1d1a4f]">{v.item}</span>
+                            <span className="block text-[13px] font-semibold text-[#1d1a4f]/75">{v.detalhe}</span>
+                          </span>
+                          <span className="shrink-0 font-display text-[1.35rem] text-[#1d1a4f] tabular-nums">{moeda(v.preco)}</span>
+                        </li>
+                      ) : (
+                        <li key={v.item} className="flex items-baseline justify-between gap-4 py-3.5">
+                          <span>
+                            <span className="block text-[16px] font-bold text-[#1d1a4f]">{v.item}</span>
+                            <span className="block text-[13px] font-semibold text-[#4b487c]">{v.detalhe}</span>
+                          </span>
+                          <span className="shrink-0 font-display text-[1.2rem] text-[#1d1a4f]/80 tabular-nums">{moeda(v.preco)}</span>
+                        </li>
+                      )
+                    )}
                     <li className="flex items-baseline justify-between gap-4 py-3.5">
                       <span className="text-[16px] font-extrabold text-[#1d1a4f]">Separado, tudo isso custa</span>
                       <span className="shrink-0 font-display text-[1.5rem] text-[#1d1a4f] tabular-nums line-through decoration-[#f06060] decoration-4">{moeda(Math.round(VALOR_TOTAL))}</span>
@@ -430,7 +442,7 @@ export default async function BlackBiblinhoPage({ searchParams }) {
                   <span className="pb-1 text-[16px] font-bold text-white/85">tudo junto, liberado de uma vez</span>
                 </p>
                 <p className="mt-3 text-[16px] font-medium leading-relaxed text-white/85 md:text-[17px]">
-                  Menos da metade do que custa o Plano Anual sozinho, e você leva {DOMINGOS} domingos de aula pronta, {SERIES} séries, as três faixas, o Emoções, o plano de leitura e ainda o Plano Anual de 2027. Ou {OFERTA.parcela}.
+                  Menos da metade do que custa um ano do Plano Anual sozinho, e você leva {DOMINGOS} domingos de aula pronta, {SERIES} séries, as três faixas, o Emoções, o plano de leitura e ainda o Plano Anual de 2027. Ou {OFERTA.parcela}.
                 </p>
                 <p className="mt-3 text-[15px] font-medium leading-relaxed text-white/75">
                   E de bônus: o {BONUS.nome} {BONUS.texto}.
