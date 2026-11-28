@@ -88,7 +88,9 @@ test("promessa honesta: contagem bate com a prévia oficial do Plano Anual (PDF 
   assert.equal(nomes.size, 14);
   const em2026 = new Set(PLANO_2026.map((h) => h.historia));
   assert.deepEqual(BIBLIOTECA_2025.filter((h) => em2026.has(h.historia)).map((h) => h.historia), ["Ovelha Perdida"]);
-  assert.equal(BLOCOS.length, 5, "cinco partes na área de membros, a quinta é o bônus (sem chamar de bloco na página)");
+  assert.equal(BLOCOS.length, 6, "seis partes: as cinco de antes (a quinta é o bônus) e o Plano Anual 2027 (28/11)");
+  assert.equal(BLOCOS[5].titulo, "Plano Anual 2027", "a Black inclui o Plano Anual de 2027 (Thali, 28/11)");
+  assert.ok(!JSON.stringify(FAQ).includes("histórias que não estão aqui"), "o FAQ não pode dizer que 2027 fica fora");
   assert.match(BLOCOS[2].detalhe, /Mais de 1\.000 famílias/, "Emoções: mais de 1.000 (Thali, 21/11), não 890");
   // 21/11: capas = apostila do professor (capa-prof-*); só Zaqueu de março fica com a das atividades
   for (const h of PLANO_2026.filter((h) => h.src)) {

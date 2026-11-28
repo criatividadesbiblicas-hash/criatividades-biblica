@@ -1,7 +1,7 @@
 /*
   CONTRATO DE DIREÇÃO — Black Biblinho · Acesso Total (Black Friday 2026, até 30/11)
   THESIS: a professora que passou o ano garimpando atividade solta descobre que tudo que a
-  Criatividades Bíblicas criou em 2025 e 2026 cabe numa compra só, liberada na hora, só até 30/11.
+  Criatividades Bíblicas criou em 2025 e 2026, mais o Plano Anual de 2027 (28/11), cabe numa compra só, só até 30/11.
   A página conta o que entra (4 blocos, com capas e páginas reais), diz com clareza o que NÃO entra
   (Júnior em parte, dezembro depois) e só então mostra preço, prazo e botão.
   OWN-WORLD: o mesmo mundo .pa da landing do Plano Anual (Lilita One + Nunito, céu claro, campo, sol),
@@ -173,10 +173,10 @@ export default async function BlackBiblinhoPage({ searchParams }) {
                 <span className="mt-1 block text-[2.2rem] text-pa-sol md:text-[3.2rem]">Acesso Total</span>
               </h1>
               <p className="mt-6 max-w-[48ch] text-[18px] font-semibold leading-snug text-white md:text-[22px]">
-                Tudo que a Criatividades Bíblicas já criou pra sua turma, liberado de uma vez.
+                Tudo que o Criatividades Bíblicas já criou pra sua turma, liberado de uma vez. <span className="text-pa-sol">E o Plano Anual de 2027 também é seu.</span>
               </p>
               <ul className="mt-5 flex flex-wrap gap-2.5">
-                {[`${DOMINGOS} domingos de aula pronta`, `${SERIES} séries de estudo`, "Baby, Kids e Júnior", "tudo na hora, em PDF"].map((t) => (
+                {[`${DOMINGOS} domingos de aula pronta`, `${SERIES} séries de estudo`, "+ Plano Anual 2027", "Baby, Kids e Júnior", "em PDF"].map((t) => (
                   <li key={t} className="rounded-full bg-white/10 px-4 py-2 text-[14px] font-extrabold text-white ring-1 ring-white/15">{t}</li>
                 ))}
               </ul>
@@ -227,6 +227,28 @@ export default async function BlackBiblinhoPage({ searchParams }) {
                   </li>
                 ))}
               </ul>
+            </article>
+
+            {/* 28/11 (Thali): a Black passa a incluir o Plano Anual de 2027 inteiro. Cartão em destaque, logo depois do 2026. */}
+            <article className="relative mt-6 overflow-hidden rounded-[2rem] bg-bb-noite text-white shadow-[0_14px_36px_-18px_rgba(11,60,100,0.6)] ring-4 ring-pa-sol">
+              <div className="grid items-center gap-8 p-6 md:grid-cols-[1fr_auto] md:p-10">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#f06060] px-4 py-1.5 font-display text-[15px] uppercase tracking-[0.08em] text-white">
+                    <Sparkle size={15} weight="fill" /> Também entra
+                  </span>
+                  <h3 className="mt-4 font-display text-[2rem] leading-[1.05] text-white md:text-[2.8rem]">{BLOCOS[5].titulo}</h3>
+                  <p className="mt-3 max-w-[56ch] text-[16px] font-medium leading-relaxed text-white/85 md:text-[17px]">{BLOCOS[5].resumo} {BLOCOS[5].detalhe}</p>
+                </div>
+                <div className="mx-auto w-full max-w-[17rem] rotate-2 overflow-hidden rounded-[1.25rem] border-[5px] border-white bg-white text-[#1d1a4f] shadow-[0_22px_40px_-16px_rgba(0,0,0,0.6)]">
+                  <p className="bg-[#f06060] py-2.5 text-center font-display text-[1.1rem] uppercase tracking-[0.06em] text-white">Plano Anual</p>
+                  <p className="text-center font-display text-[3.6rem] leading-[1.05]">2027</p>
+                  <ul className="grid grid-cols-4 gap-1.5 px-4 pb-4">
+                    {["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"].map((m, i) => (
+                      <li key={m} className="rounded-md border-2 border-[#1d1a4f] py-0.5 text-center font-display text-[12px]" style={{ background: ["#FFD23F", "#FF7EB6", "#5CC8FF", "#7ED957"][i % 4] }}>{m}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
             </article>
 
             {/* Biblioteca 2025 */}
@@ -372,8 +394,8 @@ export default async function BlackBiblinhoPage({ searchParams }) {
               <H2 cor="bb-letreiro--sol">Por que isso só existe <span className="bb-marca bb-marca--rosa">na Black Friday.</span></H2>
               <div className="mt-7 grid gap-5 text-[16px] font-medium leading-relaxed text-[#1d1a4f]/85 md:grid-cols-3">
                 <p className="rounded-[1.25rem] border-2 border-[#1d1a4f] bg-white p-5"><strong className="mb-1 block font-display text-[1.2rem] font-normal text-[#0c78b8]">No resto do ano</strong>O Plano Anual é uma assinatura: {OFERTA.ancora.preco} por um ano, com uma história liberada por mês, na ordem. Assim a igreja inteira acompanha a mesma história no mesmo mês.</p>
-                <p className="rounded-[1.25rem] border-2 border-[#1d1a4f] bg-white p-5"><strong className="mb-1 block font-display text-[1.2rem] font-normal text-[#f06060]">Na Black Friday</strong>A gente abre tudo de uma vez: o ano de 2026, a biblioteca de 2025, o Emoções e o plano de leitura, com o Planner 2027 de bônus assim que ficar pronto.</p>
-                <p className="rounded-[1.25rem] border-2 border-[#1d1a4f] bg-white p-5"><strong className="mb-1 block font-display text-[1.2rem] font-normal text-[#17753f]">Depois do dia 30</strong>Em 2027 o Plano Anual é novo, com histórias que não estão aqui, e esta oferta não se repete. Quem prefere mês a mês tem o <Link href={PLANO_ANUAL_URL} className="font-bold text-[#0c78b8] underline underline-offset-4">Plano Anual de sempre</Link>.</p>
+                <p className="rounded-[1.25rem] border-2 border-[#1d1a4f] bg-white p-5"><strong className="mb-1 block font-display text-[1.2rem] font-normal text-[#f06060]">Na Black Friday</strong>A gente abre tudo de uma vez: o ano de 2026, a biblioteca de 2025, o Emoções e o plano de leitura. E você já leva o Plano Anual de 2027, com o Planner 2027 de bônus.</p>
+                <p className="rounded-[1.25rem] border-2 border-[#1d1a4f] bg-white p-5"><strong className="mb-1 block font-display text-[1.2rem] font-normal text-[#17753f]">Depois do dia 30</strong>O Plano Anual de 2027 só vai ser vendido no formato de sempre, como assinatura. Quem entra agora já tem 2027 garantido, e esta oferta não se repete. Quem prefere mês a mês tem o <Link href={PLANO_ANUAL_URL} className="font-bold text-[#0c78b8] underline underline-offset-4">Plano Anual de sempre</Link>.</p>
               </div>
 
               <div className="mt-12 grid items-center gap-8 md:grid-cols-[0.8fr_1.2fr]">
@@ -408,7 +430,7 @@ export default async function BlackBiblinhoPage({ searchParams }) {
                   <span className="pb-1 text-[16px] font-bold text-white/85">tudo junto, liberado de uma vez</span>
                 </p>
                 <p className="mt-3 text-[16px] font-medium leading-relaxed text-white/85 md:text-[17px]">
-                  Menos da metade do que custa o Plano Anual sozinho, e você leva {DOMINGOS} domingos de aula pronta, {SERIES} séries, as três faixas, o Emoções e o plano de leitura. Ou {OFERTA.parcela}.
+                  Menos da metade do que custa o Plano Anual sozinho, e você leva {DOMINGOS} domingos de aula pronta, {SERIES} séries, as três faixas, o Emoções, o plano de leitura e ainda o Plano Anual de 2027. Ou {OFERTA.parcela}.
                 </p>
                 <p className="mt-3 text-[15px] font-medium leading-relaxed text-white/75">
                   E de bônus: o {BONUS.nome} {BONUS.texto}.
@@ -435,10 +457,10 @@ export default async function BlackBiblinhoPage({ searchParams }) {
                   <Selo>Black Biblinho</Selo>
                   <h3 className="mt-3 font-display text-[1.6rem] leading-tight text-pa-tinta">Acesso Total</h3>
                   <ul className="mt-5 space-y-2.5 text-[15px] font-medium text-pa-tinta/85">
-                    {BLOCOS.map((b) => (
+                    {[BLOCOS[0], BLOCOS[5], ...BLOCOS.slice(1, 5)].map((b) => (
                       <li key={b.n} className="flex items-start gap-2.5"><CheckCircle size={22} weight="fill" className="mt-0.5 shrink-0 text-pa-campo" /><span><strong className="font-bold text-pa-tinta">{b.titulo}.</strong> {b.resumo}</span></li>
                     ))}
-                    <li className="flex items-start gap-2.5"><LockSimpleOpen size={22} weight="fill" className="mt-0.5 shrink-0 text-pa-campo" />Tudo liberado na hora, na área de membros da Kiwify</li>
+                    <li className="flex items-start gap-2.5"><LockSimpleOpen size={22} weight="fill" className="mt-0.5 shrink-0 text-pa-campo" />O que já existe, liberado na hora, na área de membros da Kiwify</li>
                   </ul>
 
                   {fase === "venda" ? (
@@ -479,7 +501,7 @@ export default async function BlackBiblinhoPage({ searchParams }) {
               {[
                 { n: 1, t: "Você compra pela Kiwify.", d: "Pix ou cartão, à vista ou em até 12x. O acesso chega no seu e-mail assim que o pagamento é aprovado." },
                 { n: 2, t: "Tudo abre na hora.", d: "Plano Anual 2026, Biblioteca 2025, Emoções e plano de leitura, tudo na mesma área de membros. Baixa e imprime o que for usar." },
-                { n: 3, t: "Dezembro e o Planner 2027 chegam depois.", d: "O tema de dezembro, Eu Vivo o que a Bíblia Diz, e o Planner Ministério Infantil 2027 entram na sua área de membros quando ficarem prontos, sem pagar nada a mais. De janeiro a novembro já está tudo lá." },
+                { n: 3, t: "Dezembro, o Planner e 2027 chegam depois.", d: "O tema de dezembro, Eu Vivo o que a Bíblia Diz, e o Planner Ministério Infantil 2027 entram quando ficarem prontos, e o Plano Anual de 2027 entra na sua área de membros ao longo do ano. Tudo sem pagar nada a mais." },
               ].map((p) => (
                 <li key={p.n} className="rounded-[1.75rem] bg-pa-ceu-claro p-6">
                   <span className="flex h-11 w-11 items-center justify-center rounded-full bg-pa-sol font-display text-xl text-pa-tinta">{p.n}</span>

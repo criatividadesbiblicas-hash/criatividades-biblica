@@ -16,7 +16,8 @@ export const OFERTA = {
   parcela: "em até 12x",
   garantiaDias: 7,
   // Âncora honesta: o único preço público comparável. Não é "de X por Y" do mesmo produto.
-  ancora: { produto: "Plano Anual 2026, no formato de sempre", preco: "R$ 597" },
+  // 28/11 (Thali): sem "2026" na âncora; o Plano Anual de sempre é R$ 597 por um ano, e a Black leva 2026 e 2027.
+  ancora: { produto: "Plano Anual, no formato de sempre", preco: "R$ 597" },
   fim: "segunda, 30 de novembro, às 23h59",
   fimCurto: "30 de novembro",
 };
@@ -119,6 +120,14 @@ export const BLOCOS = [
     ],
     detalhe: "Pra organizar o ano do ministério: minha turma, lista de presença, escala, planejamento de aula e do mês, culto kids, equipe, reunião, financeiro e anotações. Em PDF, pra imprimir ou usar no tablet.",
   },
+  // 28/11 (Thali): "a pessoa faz a aquisição da Black e vai ter todo o conteúdo produzido até aqui e vai ter acesso
+  // ao plano anual de 2027 e também o Planner 2027". Índice 5 pra não mexer nos usos de BLOCOS[0..4].
+  {
+    n: 6,
+    titulo: "Plano Anual 2027",
+    resumo: "O ano de 2027 inteiro também é seu: uma história bíblica por mês, com a aula pronta.",
+    detalhe: "Os temas de 2027 entram na sua área de membros ao longo do ano, sem pagar nada a mais. Depois do dia 30, o 2027 só vai ser vendido como assinatura.",
+  },
 ];
 
 // Números que puxam pra compra, todos reais (pedido dela em 09/11: nome curto e números que atraem).
@@ -138,13 +147,14 @@ export const NUMEROS = [
 ];
 
 export const FAQ = [
-  { q: "Recebo tudo na hora ou vai liberando aos poucos?", a: "Tudo na hora. Assim que o pagamento é aprovado, a Kiwify manda o acesso pro seu e-mail e tudo já está liberado na área de membros. Só dezembro de 2026 (Eu Vivo o que a Bíblia Diz) e o Planner 2027 entram depois, quando ficarem prontos." },
+  { q: "Recebo tudo na hora ou vai liberando aos poucos?", a: "Tudo na hora. Assim que o pagamento é aprovado, a Kiwify manda o acesso pro seu e-mail e tudo já está liberado na área de membros. Só dezembro de 2026 (Eu Vivo o que a Bíblia Diz) e o Planner 2027 entram depois, quando ficarem prontos, e o Plano Anual de 2027 entra ao longo de 2027." },
+  { q: "O Plano Anual de 2027 está incluído mesmo?", a: "Está. Quem compra o Black Biblinho até 30 de novembro leva também o Plano Anual de 2027, uma história bíblica por mês, que entra na sua área de membros ao longo de 2027, sem pagar nada a mais. Depois da Black, o 2027 só vai ser vendido como assinatura." },
   { q: "Quantos materiais Júnior vêm no Acesso Total?", a: "São 10 materiais Júnior (7 a 9 anos). Seis são do Plano Anual 2026: Semeador, Fornalha, Zaqueu, Arca de Noé, Adão e Eva e Filho Pródigo. Os outros quatro são da Biblioteca 2025: A Criação, Ovelha Perdida, Jesus anda sobre as águas e O Plano Perfeito. Baby e Kids estão em todas as histórias." },
   { q: "A Biblioteca 2025 é a mesma coisa repetida?", a: "Não. É a versão anterior do Plano, com linguagem e diagramação de 2025, entregue numa pasta separada, com 4 histórias: A Criação, Jesus, o Bom Pastor (Ovelha Perdida), Jesus anda sobre as águas e O Plano Perfeito. Só a Ovelha Perdida existe nos dois anos, com temas diferentes. As 4 vêm com as 3 faixas etárias." },
-  { q: "Já tenho o Jesus Cuida das Minhas Emoções. Compensa?", a: "O Emoções é uma parte. O Plano Anual 2026, a Biblioteca 2025 e o plano de leitura são novos pra você, e sozinho o Plano Anual 2026 custa R$ 597 no formato de sempre." },
+  { q: "Já tenho o Jesus Cuida das Minhas Emoções. Compensa?", a: "O Emoções é uma parte. O Plano Anual 2026, a Biblioteca 2025, o plano de leitura e o Plano Anual de 2027 são novos pra você, e só um ano do Plano Anual custa R$ 597 no formato de sempre." },
   { q: "Sou assinante do Plano Anual. E agora?", a: "Fala com a gente no Direct do @criatividadesbiblicas antes de comprar. A gente olha o que você já recebeu e te diz, com sinceridade, se vale a pena." },
   { q: "E dezembro de 2026 e o Planner 2027?", a: "Os dois estão em produção e entram na sua área de membros assim que saírem, sem pagar nada a mais. O tema de dezembro é Eu Vivo o que a Bíblia Diz, com a história do rei Josias e o livro perdido. O Planner Ministério Infantil 2027 é bônus de quem comprar o Black Biblinho. Novembro (As Cores da Salvação, com Zaqueu) já está pronto e liberado na hora." },
-  { q: "Vai voltar depois do dia 30?", a: "Não. O Black Biblinho existe só nesta Black Friday, até 30 de novembro. Depois disso o Plano Anual volta ao formato de sempre, uma história por mês, e em 2027 o material é novo, com histórias que não estão aqui." },
+  { q: "Vai voltar depois do dia 30?", a: "Não. O Black Biblinho existe só nesta Black Friday, até 30 de novembro. Depois disso o Plano Anual volta ao formato de sempre, uma história por mês, como assinatura. Quem compra agora já leva o Plano Anual de 2027 junto." },
   { q: "Vou receber impresso?", a: "Não. É 100% digital, em PDF. Você imprime em casa, na igreja ou numa gráfica, só o que for usar." },
   { q: "Posso usar com a equipe da minha igreja?", a: "Sim, dentro do seu ministério. O que não pode é revender ou repassar os PDFs em grupos." },
   { q: "Tem garantia?", a: "Tem. 7 dias depois da compra pra pedir o reembolso total direto na Kiwify, a mesma plataforma do pagamento. Sem precisar explicar o motivo." },
