@@ -346,4 +346,11 @@
   </div>
 </dialog>
 
-<dialog class="zoom-modal" id="zoom"><img id="zoom-img" src="/central-mesa/biblinho-coracao.webp" alt="Peça em tamanho grande" width="720" height="900"><div style="display:flex;justify-content:flex-end;margin-top:.5rem"><button class="botao botao--p" type="button" id="zoom-fechar">Fechar</button></div></dialog>
+<dialog class="zoom-modal" id="zoom">
+  <div class="zoom-palco">
+    <img id="zoom-img" src="/central-mesa/biblinho-coracao.webp" alt="Peça em tamanho grande" width="720" height="900">
+    <button class="zoom-seta zoom-ant" type="button" id="zoom-ant" aria-label="Card anterior"><svg aria-hidden="true"><use href="#i-voltar"/></svg></button>
+    <button class="zoom-seta zoom-prox" type="button" id="zoom-prox" aria-label="Próximo card"><svg aria-hidden="true"><use href="#i-avancar"/></svg></button>
+  </div>
+  <div class="zoom-rodape"><span class="mudo" id="zoom-conta" aria-live="polite"></span><button class="botao botao--p" type="button" id="zoom-fechar">Fechar</button></div>
+</dialog>

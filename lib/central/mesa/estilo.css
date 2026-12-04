@@ -227,6 +227,12 @@ textarea{width:100%;min-height:4.2rem;border:2px solid var(--marinho);border-rad
 dialog.zoom-modal{border:var(--contorno) solid var(--marinho);border-radius:var(--raio-m);padding:.6rem;max-width:min(92vw,30rem);background:var(--branco)}
 dialog.zoom-modal::backdrop{background:rgb(29 26 79 / .6)}
 dialog.zoom-modal img{display:block;width:100%;height:auto;border-radius:.7rem}
+.zoom-palco{position:relative}
+.zoom-seta{position:absolute;top:50%;transform:translateY(-50%);width:2.8rem;height:2.8rem;border-radius:50%;border:var(--contorno) solid var(--marinho);background:var(--branco);color:var(--marinho);display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 0 var(--marinho)}
+.zoom-seta svg{width:1.3rem;height:1.3rem}
+.zoom-seta:disabled{opacity:.35;cursor:default}
+.zoom-ant{left:.5rem} .zoom-prox{right:.5rem}
+.zoom-rodape{display:flex;justify-content:space-between;align-items:center;gap:.75rem;margin-top:.5rem;font-weight:800}
 /* prateleira de prontos */
 .prontos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr));gap:.8rem}
 .pronto{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.8rem;align-items:start;background:var(--branco);border:2px solid var(--marinho);border-radius:var(--raio-p);padding:.6rem;box-shadow:0 3px 0 rgb(29 26 79 / .14)}
