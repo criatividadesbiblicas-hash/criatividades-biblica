@@ -80,7 +80,7 @@
   <div class="miolo secao">
     <div class="cal-ctrl">
       <h2 class="titulo-secao" id="cal-titulo">Próximas semanas</h2>
-      <div class="pilulas filtro-tipo" role="group" aria-label="Mostrar"><button type="button" aria-pressed="true" data-filtro="tudo">Tudo</button><button type="button" aria-pressed="false" data-filtro="normal">Normais</button><button type="button" aria-pressed="false" data-filtro="teste">Testes</button></div>
+      <div class="pilulas filtro-tipo" role="group" aria-label="Mostrar por campanha"></div>
       <div class="alterna" role="group" aria-label="Ver por">
         <button type="button" aria-pressed="false" data-vista="semana">Semana</button>
         <button type="button" aria-pressed="true" data-vista="mes">Mês</button>
@@ -91,7 +91,7 @@
       <div class="cartao"><div class="semana-lista" id="semana-lista"></div></div>
     </div>
     <div class="legenda-cores" aria-label="Legenda das cores">
-      <span><i class="s-pub"></i>publicado</span><span><i class="s-ag"></i>agendado</span><span><i class="s-apr"></i>pra você aprovar</span><span><i class="s-cri"></i>aprovado, o Claude agenda</span><span><i class="s-ideia"></i>ideia esperando você</span><span><i class="s-teste"></i>reel de teste</span><span><i style="border-style:dashed"></i>dia livre</span>
+      <span><i class="s-apr"></i>pra você aprovar</span><span><i class="s-ok"></i>aprovado ou agendado</span><span><i class="s-pub"></i>✓ publicado</span><span><i class="s-ideia"></i>ideia esperando você</span><span><i class="s-nao"></i>não saiu</span><span><i style="border-style:dashed"></i>dia livre</span>
     </div>
     <div class="cartao" style="display:grid;gap:.7rem" id="prateleira">
       <h2 class="titulo-secao">Prontos, esperando dia <span class="chip chip--atencao" id="cont-prontos">0</span></h2>
@@ -177,14 +177,14 @@
     <div class="fig"><img src="/central-mesa/biblinho-coracao.webp" alt="" width="1000" height="1000"><svg class="giz" aria-hidden="true" preserveAspectRatio="none"><use href="#giz"/></svg></div>
   </div></div>
   <div class="miolo secao">
-    <div class="pilulas filtro-tipo" role="group" aria-label="Mostrar"><button type="button" aria-pressed="true" data-filtro="tudo">Tudo</button><button type="button" aria-pressed="false" data-filtro="normal">Normais</button><button type="button" aria-pressed="false" data-filtro="teste">Testes</button></div>
+    <div class="pilulas filtro-tipo" role="group" aria-label="Mostrar por campanha"></div>
     <div class="pilulas" id="escolha-post" role="group" aria-label="Post pra aprovar"></div>
     <div id="sala-vazia" class="cartao" hidden><p class="mensagem">Nada esperando aprovação agora.</p><p class="mudo">Quando eu terminar um post, ele aparece aqui. Os prontos que só precisam de dia ficam no Calendário.</p></div>
     <div id="sala" style="display:grid;gap:1rem">
       <div class="cartao" style="display:grid;gap:.6rem">
         <div class="cab-post">
           <div><h2 class="titulo-secao" style="font-size:1.2rem" id="sala-titulo"></h2>
-          <p class="mudo" id="sub-post"></p></div>
+          <p class="mudo" id="sub-post"></p><div id="sala-etiqueta" class="etiqueta-linha"></div></div>
           <span class="chip chip--atencao" id="cont-cards"></span>
         </div>
         <div class="progresso" aria-hidden="true"><i id="barra-prog"></i></div>
@@ -233,8 +233,12 @@
       </div>
 
       <div class="cartao final">
-        <p class="mensagem" id="msg-final" aria-live="polite">Quando todos os cards e a legenda estiverem aprovados, escolha o dia e o horário.</p>
-        <button class="botao botao--sol" type="button" id="aprovar-tudo">Aprovar e escolher o dia</button>
+        <p class="mensagem" id="msg-final" aria-live="polite">Gostou? Aprove tudo de uma vez. Se só um card precisa de ajuste, aprove os outros e mande o ajuste dele.</p>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="botao botao--p" type="button" id="sala-tirar">Tirar a data</button>
+          <button class="botao botao--p botao--rejeitar" type="button" id="sala-rejeitar">Rejeitar</button>
+          <button class="botao botao--sol" type="button" id="aprovar-tudo">Aprovar tudo e escolher o dia</button>
+        </div>
       </div>
     </div>
   </div>
@@ -285,7 +289,7 @@
 
 <dialog class="painel-pronto" id="pronto" aria-labelledby="pp-titulo">
   <div class="pp-cab">
-    <div style="min-width:0"><p class="mudo" id="pp-formato" style="font-weight:800"></p><h2 class="titulo-secao" id="pp-titulo" style="font-size:1.2rem"></h2></div>
+    <div style="min-width:0"><p class="mudo" id="pp-formato" style="font-weight:800"></p><h2 class="titulo-secao" id="pp-titulo" style="font-size:1.2rem"></h2><div id="pp-etiqueta" class="etiqueta-linha"></div></div>
     <button class="botao botao--p" type="button" id="pp-fechar">Fechar</button>
   </div>
   <div class="pp-corpo">
@@ -335,7 +339,8 @@
   <div class="pp-rodape">
     <p class="mensagem" id="pp-msg" aria-live="polite"></p>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
-      <button class="botao botao--p" type="button" id="pp-tirar" hidden>Tirar da agenda</button>
+      <button class="botao botao--p botao--rejeitar" type="button" id="pp-rejeitar" hidden>Rejeitar</button>
+      <button class="botao botao--p" type="button" id="pp-tirar" hidden>Tirar a data</button>
       <button class="botao botao--sol" type="button" id="pp-agendar">Aprovar e agendar</button>
     </div>
   </div>

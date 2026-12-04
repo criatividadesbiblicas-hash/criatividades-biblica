@@ -303,7 +303,15 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 .topo .data a{color:var(--azul);text-decoration:underline;text-underline-offset:2px}
 .capa-vazia{width:100%;height:auto;aspect-ratio:4/5;border-radius:var(--raio-p)}
 .botao:disabled{opacity:.55;cursor:default;transform:none}
-.s-cri{border-style:dashed!important}
+/* cores por situação (04/12): amarelo pra aprovar, verde aprovado/agendado, verde forte publicado */
+.s-ok{background:#BFEBCB!important} .s-pub{background:#8FD9A8!important} .s-nao{background:#E4E3EE!important;color:var(--tinta-suave)}
+.tag-etiqueta{display:inline-flex;font-weight:900;font-size:.6875rem;padding:.05rem .5rem;border-radius:999px;background:var(--agua);color:var(--marinho);border:2px solid var(--marinho)}
+.etiqueta-linha{display:flex;gap:.4rem;align-items:center;flex-wrap:wrap;margin-top:.35rem}
+.etiqueta-sel{display:inline-flex;gap:.4rem;align-items:center;font-weight:800;font-size:.8125rem}
+.etiqueta-sel select,.etiqueta-nova input{border:2px solid var(--marinho);border-radius:.6rem;padding:.2rem .45rem;background:var(--branco);font-weight:800;font-size:.8125rem}
+.etiqueta-nova{display:inline-flex;gap:.35rem;align-items:center}
+.botao--rejeitar{color:var(--erro)}
+.filtro-tipo .bolinha{display:inline-block;width:.65rem;height:.65rem;border-radius:50%;border:1.5px solid var(--marinho);margin-right:.3rem;vertical-align:-1px}
 /* reels de teste (26/11) */
 .s-teste{background:#FFE1DC}
 .dia button.p.teste{border-color:var(--coral);border-left-width:4px}
