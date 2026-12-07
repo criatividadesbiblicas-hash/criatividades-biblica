@@ -13,7 +13,7 @@
 
 <nav class="abas" aria-label="Telas da Mesa"><ul>
   <li><a href="#painel" data-aba="painel"><span class="ico"><svg aria-hidden="true"><use href="#i-painel"/></svg></span>Painel</a></li>
-  <li><a href="#calendario" data-aba="calendario"><span class="ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>Calendário<span class="bolha" id="bolha-prontos" hidden></span></a></li>
+  <li><a href="#calendario" data-aba="calendario"><span class="ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>Calendário</a></li>
   <li><a href="#pedido" data-aba="pedido"><span class="ico"><svg aria-hidden="true"><use href="#i-pedido"/></svg></span>Pedido<span class="bolha" id="bolha-ideias" hidden></span></a></li>
   <li><a href="#aprovar" data-aba="aprovar"><span class="ico"><svg aria-hidden="true"><use href="#i-aprovar"/></svg></span>Aprovar<span class="bolha" id="bolha-aprovar" hidden></span></a></li>
   <li><a href="#feed" data-aba="feed"><span class="ico"><svg aria-hidden="true"><use href="#i-feed"/></svg></span>Feed</a></li>
@@ -91,12 +91,7 @@
       <div class="cartao"><div class="semana-lista" id="semana-lista"></div></div>
     </div>
     <div class="legenda-cores" aria-label="Legenda das cores">
-      <span><i class="s-apr"></i>pra você aprovar</span><span><i class="s-ok"></i>aprovado ou agendado</span><span><i class="s-pub"></i>✓ publicado</span><span><i class="s-ideia"></i>ideia esperando você</span><span><i class="s-nao"></i>não saiu</span><span><i style="border-style:dashed"></i>dia livre</span>
-    </div>
-    <div class="cartao" style="display:grid;gap:.7rem" id="prateleira">
-      <h2 class="titulo-secao">Prontos, esperando dia <span class="chip chip--atencao" id="cont-prontos">0</span></h2>
-      <p class="mudo">Posts que já foram feitos e só precisam de capa, de um ajuste ou de dia e horário. Toque em Abrir pra ver o post inteiro, ajustar e escolher quando ele sai.</p>
-      <div class="prontos" id="prontos"></div>
+      <span><i class="s-apr"></i>pra você aprovar</span><span><i class="s-ok"></i>aprovado ou agendado</span><span><i class="s-pub"></i>✓ publicado</span><span><i class="s-nao"></i>não saiu</span><span><i style="border-style:dashed"></i>dia livre</span>
     </div>
   </div>
 </section>
@@ -105,7 +100,7 @@
 <section class="tela" id="tela-pedido" aria-labelledby="h-pedido" hidden>
   <div class="faixa f-agua"><div class="miolo">
     <div><h1 class="letreiro" id="h-pedido">Pedido e <span class="sol">ideias</span></h1>
-    <p class="frase">Peça uma semana nova ou mude um post que já existe. Pode falar em vez de digitar.</p></div>
+    <p class="frase">Peça uma semana e eu trago ideias que combinam com o que já está no calendário. Acompanhe aqui o que está sendo feito.</p></div>
     <div class="fig"><img src="/central-mesa/biblinho-lampada-ideia.webp" alt="" width="600" height="800" style="aspect-ratio:auto"><svg class="giz" aria-hidden="true" preserveAspectRatio="none"><use href="#giz"/></svg></div>
   </div></div>
   <div class="miolo secao">
@@ -161,7 +156,8 @@
     </form>
 
     <div class="cartao" style="display:grid;gap:.6rem">
-      <h2 class="titulo-secao">Pedidos em andamento</h2>
+      <h2 class="titulo-secao">O que você me pediu</h2>
+      <div class="legenda-cores" aria-label="Legenda das cores"><span><i class="s-apr"></i>em andamento</span><span><i class="s-ok"></i>pronto</span><span><i class="s-nao"></i>não deu certo</span></div>
       <div class="pedidos" id="pedidos"></div>
     </div>
 
@@ -178,17 +174,34 @@
   </div></div>
   <div class="miolo secao">
     <div class="pilulas filtro-tipo" role="group" aria-label="Mostrar por campanha"></div>
-    <div class="pilulas" id="escolha-post" role="group" aria-label="Post pra aprovar"></div>
-    <div id="sala-vazia" class="cartao" hidden><p class="mensagem">Nada esperando aprovação agora.</p><p class="mudo">Quando eu terminar um post, ele aparece aqui. Os prontos que só precisam de dia ficam no Calendário.</p></div>
+    <div id="escolha-post" role="group" aria-label="Post pra aprovar"></div>
+    <div id="sala-vazia" class="cartao" hidden><p class="mensagem">Nada esperando aprovação agora.</p><p class="mudo">Quando eu terminar um post, ele aparece aqui. Os prontos que só precisam de dia ficam aqui embaixo, em "Prontos, esperando dia".</p></div>
     <div id="sala" style="display:grid;gap:1rem">
       <div class="cartao" style="display:grid;gap:.6rem">
         <div class="cab-post">
           <div><h2 class="titulo-secao" style="font-size:1.2rem" id="sala-titulo"></h2>
-          <p class="mudo" id="sub-post"></p><div id="sala-etiqueta" class="etiqueta-linha"></div></div>
+          <p class="mudo" id="sub-post"></p><p class="mudo" id="sala-status" hidden></p><div id="sala-etiqueta" class="etiqueta-linha"></div></div>
           <span class="chip chip--atencao" id="cont-cards"></span>
         </div>
         <div class="progresso" aria-hidden="true"><i id="barra-prog"></i></div>
         <p class="aviso-post" id="aviso-post" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="cartao producao" id="sala-producao" hidden>
+        <img src="/central-mesa/biblinho-lendo-biblia.webp" alt="" width="160" height="160" loading="lazy">
+        <div><h2 class="titulo-secao">Claude criando este post</h2>
+        <p id="sala-producao-texto">Os cards, a legenda e o vídeo estão sendo feitos. Quando ficarem prontos, aparecem aqui pra você aprovar.</p></div>
+      </div>
+
+      <div class="cartao" id="sala-capas" hidden style="display:grid;gap:.6rem">
+        <h2 class="titulo-secao" id="sala-capas-titulo">Escolha a capa <span class="chip" id="estado-capa">esperando você</span></h2>
+        <p class="mudo" id="sala-capas-dica">Toque na capa que vai abrir o post. A escolhida fica marcada.</p>
+        <div class="pp-capas" id="sala-capas-lista" role="group" aria-label="Opções de capa"></div>
+        <div id="sala-capas-zoom"></div>
+        <label for="com-capa" style="font-weight:900">O que ajustar na capa</label>
+        <textarea id="com-capa" maxlength="3000" placeholder="Na capa A, aumenta o Biblinho e troca a cor do fundo"></textarea>
+        <p class="erro-campo" id="erro-capa" aria-live="polite"></p>
+        <div><button class="botao botao--p" type="button" id="env-capa">Enviar ajuste</button></div>
       </div>
 
       <div class="cartao massa" id="massa">
@@ -240,6 +253,11 @@
           <button class="botao botao--sol" type="button" id="aprovar-tudo">Aprovar tudo e escolher o dia</button>
         </div>
       </div>
+    </div>
+    <div class="cartao" style="display:grid;gap:.7rem" id="prateleira">
+      <h2 class="titulo-secao">Prontos, esperando dia <span class="chip chip--atencao" id="cont-prontos">0</span></h2>
+      <p class="mudo">Posts já aprovados que só precisam de dia e horário. Toque em Abrir pra ver o post inteiro e escolher quando ele sai.</p>
+      <div class="prontos" id="prontos"></div>
     </div>
   </div>
 </section>

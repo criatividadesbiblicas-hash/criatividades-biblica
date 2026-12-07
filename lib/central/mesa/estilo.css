@@ -184,6 +184,12 @@ textarea{width:100%;min-height:4.2rem;border:2px solid var(--marinho);border-rad
 .fontes label{display:flex;gap:.5rem;align-items:flex-start}
 .fontes input{accent-color:var(--azul);width:1.1rem;height:1.1rem;margin-top:.2rem}
 .pedidos{display:grid;gap:.5rem}
+.pedido-l.andando{background:#FFF6D1;border-color:#C99A00}
+.pedido-l.pronto{background:var(--ok-fundo);border-color:var(--ok)}
+.pedido-l.falhou{background:var(--erro-fundo);border-color:var(--erro)}
+.formato-ideia{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.formato-ideia > span{font-weight:900;font-size:.8125rem}
+.alerta-formato{font-size:.8125rem;font-weight:800;color:var(--atencao);background:var(--atencao-fundo);border-radius:.5rem;padding:.3rem .5rem}
 .pedido-l{display:flex;justify-content:space-between;gap:.75rem;align-items:center;flex-wrap:wrap;border:2px solid var(--marinho);border-radius:var(--raio-p);padding:.55rem .75rem;background:var(--branco)}
 .ideias{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
 .ideia{display:flex;flex-direction:column;gap:.55rem}
@@ -272,6 +278,13 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 .pp-capas button:focus-visible img{outline:3px solid var(--azul);outline-offset:2px}
 .pp-capas small{font-weight:700;color:var(--tinta-suave);font-size:.75rem}
 .massa{background:#FFF8DE;display:grid;gap:.7rem}
+.producao{display:flex;gap:1rem;align-items:center;background:var(--info-fundo);border:2px solid var(--azul)}
+.producao img{width:96px;height:auto;flex:none}
+.producao p{font-weight:700}
+#sala-status{font-weight:800;color:var(--marinho)}
+#escolha-post{display:grid;gap:.8rem}
+.grupo-sala h3{font-size:.9375rem;font-weight:900;margin-bottom:.35rem}
+.capas-zoom{display:flex;gap:.4rem;flex-wrap:wrap}
 .aviso-post{border:2px solid var(--azul);background:var(--info-fundo);border-radius:var(--raio-p);padding:.5rem .7rem;font-weight:800;font-size:.875rem;color:var(--marinho)}
 /* feed: tela de celular */
 .feed-wrap{display:grid;grid-template-columns:minmax(0,29rem) minmax(0,1fr);gap:1.5rem;align-items:start}
