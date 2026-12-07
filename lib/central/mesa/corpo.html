@@ -169,7 +169,7 @@
 <section class="tela" id="tela-aprovar" aria-labelledby="h-aprovar" hidden>
   <div class="faixa f-coral"><div class="miolo">
     <div><h1 class="letreiro" id="h-aprovar">Sala de <span class="sol">aprovação</span></h1>
-    <p class="frase">Mude o post inteiro de uma vez, ou ajuste card por card na caixa embaixo de cada um.</p></div>
+    <p class="frase">Olhe o post, depois a legenda e as hashtags. No fim, aprove tudo ou peça pra mudar o post inteiro.</p></div>
     <div class="fig"><img src="/central-mesa/biblinho-coracao.webp" alt="" width="1000" height="1000"><svg class="giz" aria-hidden="true" preserveAspectRatio="none"><use href="#giz"/></svg></div>
   </div></div>
   <div class="miolo secao">
@@ -195,28 +195,12 @@
 
       <div class="cartao" id="sala-capas" hidden style="display:grid;gap:.6rem">
         <h2 class="titulo-secao" id="sala-capas-titulo">Escolha a capa <span class="chip" id="estado-capa">esperando você</span></h2>
-        <p class="mudo" id="sala-capas-dica">Toque na capa que vai abrir o post. A escolhida fica marcada.</p>
-        <div class="pp-capas" id="sala-capas-lista" role="group" aria-label="Opções de capa"></div>
-        <div id="sala-capas-zoom"></div>
+        <p class="mudo" id="sala-capas-dica">Toque na imagem pra ver grande. Depois toque em Escolher.</p>
+        <div class="capas-sala" id="sala-capas-lista" role="group" aria-label="Opções de capa"></div>
         <label for="com-capa" style="font-weight:900">O que ajustar na capa</label>
         <textarea id="com-capa" maxlength="3000" placeholder="Na capa A, aumenta o Biblinho e troca a cor do fundo"></textarea>
         <p class="erro-campo" id="erro-capa" aria-live="polite"></p>
         <div><button class="botao botao--p" type="button" id="env-capa">Enviar ajuste</button></div>
-      </div>
-
-      <div class="cartao massa" id="massa">
-        <h2 class="titulo-secao">Mudar o post inteiro</h2>
-        <p class="mudo">Use quando o sentido do post não está certo, ou quando o mesmo ajuste vale pra todos os cards. Pra um detalhe de um card só, use a caixa embaixo dele.</p>
-        <div class="pilulas" id="tipo-massa" role="group" aria-label="Tipo de mudança">
-          <button type="button" aria-pressed="true" data-tipo="sentido">Mudar o sentido do post</button>
-          <button type="button" aria-pressed="false" data-tipo="todos">Mesmo ajuste em todos os cards</button>
-        </div>
-        <div>
-          <label for="com-massa" class="passo" style="display:block">O que você quer? Toque no microfone pra falar.</label>
-          <textarea id="com-massa" maxlength="3000" placeholder="Mudar o sentido: quero um post que explique o que é a data, por que a gente comemora e como a criança pode agradecer a Deus."></textarea>
-          <p class="erro-campo" id="erro-massa" aria-live="polite"></p>
-        </div>
-        <div><button class="botao botao--coral" type="button" id="env-massa">Refazer o post inteiro</button></div>
       </div>
 
       <div class="cartao" id="sala-video" hidden style="display:grid;gap:.6rem;justify-items:start">
@@ -243,6 +227,21 @@
           <button class="botao botao--p" type="button" id="env-legenda">Enviar ajuste</button>
           <button class="botao botao--p botao--verde" type="button" id="ok-legenda">Aprovar legenda</button>
         </div>
+      </div>
+
+      <div class="cartao massa" id="massa">
+        <h2 class="titulo-secao">Mudar o post inteiro</h2>
+        <p class="mudo">Use quando o sentido do post não está certo, ou quando o mesmo ajuste vale pra todos os cards. Pra um detalhe de um card só, use a caixa embaixo dele.</p>
+        <div class="pilulas" id="tipo-massa" role="group" aria-label="Tipo de mudança">
+          <button type="button" aria-pressed="true" data-tipo="sentido">Mudar o sentido do post</button>
+          <button type="button" aria-pressed="false" data-tipo="todos">Mesmo ajuste em todos os cards</button>
+        </div>
+        <div>
+          <label for="com-massa" class="passo" style="display:block">O que você quer? Toque no microfone pra falar.</label>
+          <textarea id="com-massa" maxlength="3000" placeholder="Mudar o sentido: quero um post que explique o que é a data, por que a gente comemora e como a criança pode agradecer a Deus."></textarea>
+          <p class="erro-campo" id="erro-massa" aria-live="polite"></p>
+        </div>
+        <div><button class="botao botao--coral" type="button" id="env-massa">Refazer o post inteiro</button></div>
       </div>
 
       <div class="cartao final">
@@ -370,5 +369,5 @@
     <button class="zoom-seta zoom-ant" type="button" id="zoom-ant" aria-label="Card anterior"><svg aria-hidden="true"><use href="#i-voltar"/></svg></button>
     <button class="zoom-seta zoom-prox" type="button" id="zoom-prox" aria-label="Próximo card"><svg aria-hidden="true"><use href="#i-avancar"/></svg></button>
   </div>
-  <div class="zoom-rodape"><span class="mudo" id="zoom-conta" aria-live="polite"></span><button class="botao botao--p" type="button" id="zoom-fechar">Fechar</button></div>
+  <div class="zoom-rodape"><span class="mudo" id="zoom-conta" aria-live="polite"></span><span style="display:flex;gap:.4rem;flex-wrap:wrap;justify-content:flex-end"><button class="botao botao--p botao--sol" type="button" id="zoom-escolher" hidden></button><button class="botao botao--p" type="button" id="zoom-fechar">Fechar</button></span></div>
 </dialog>

@@ -89,6 +89,7 @@ textarea{width:100%;min-height:4.2rem;border:2px solid var(--marinho);border-rad
 @keyframes pulsa{from{opacity:.85;transform:scale(.9)}to{opacity:0;transform:scale(1.4)}}
 .voz-status{font-size:.8125rem;font-weight:800;color:var(--azul);margin-top:.3rem}
 .voz-status:empty{display:none}
+.voz-status.gravando{color:var(--coral)}
 /* painel */
 .redes{display:flex;gap:.5rem;flex-wrap:wrap}
 .redes button{border:2px solid var(--marinho);background:var(--branco);border-radius:999px;font-weight:900;padding:.35rem .9rem;cursor:pointer}
@@ -284,7 +285,17 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 #sala-status{font-weight:800;color:var(--marinho)}
 #escolha-post{display:grid;gap:.8rem}
 .grupo-sala h3{font-size:.9375rem;font-weight:900;margin-bottom:.35rem}
-.capas-zoom{display:flex;gap:.4rem;flex-wrap:wrap}
+.capas-sala{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.7rem}
+.capa-op{display:grid;gap:.35rem;align-content:start;justify-items:center;text-align:center;font-weight:900;font-size:.8125rem;line-height:1.25}
+.capa-op small{font-weight:700;color:var(--tinta-suave);font-size:.75rem}
+.capa-op .botao{white-space:normal}
+.capa-ver{all:unset;cursor:zoom-in;display:block;width:100%;position:relative}
+.capa-ver img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:.7rem;border:3px solid var(--marinho);display:block}
+.capa-ver .lupa{position:absolute;bottom:.4rem;right:.4rem;background:var(--branco);border:2px solid var(--marinho);border-radius:999px;width:2.1rem;height:2.1rem;display:grid;place-items:center}
+.capa-ver .lupa svg{width:1rem;height:1rem}
+.capa-op.escolhida .capa-ver img{outline:4px solid var(--sol);outline-offset:2px}
+.capa-ver:focus-visible img{outline:3px solid var(--azul);outline-offset:2px}
+.card-ap .foto img{cursor:zoom-in}
 .aviso-post{border:2px solid var(--azul);background:var(--info-fundo);border-radius:var(--raio-p);padding:.5rem .7rem;font-weight:800;font-size:.875rem;color:var(--marinho)}
 /* feed: tela de celular */
 .feed-wrap{display:grid;grid-template-columns:minmax(0,29rem) minmax(0,1fr);gap:1.5rem;align-items:start}
