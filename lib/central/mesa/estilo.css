@@ -388,3 +388,26 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 .ja-feitos > .pedidos{margin-top:.6rem}
 .ideias-decididas{margin-top:1rem;background:var(--branco);border:2px solid var(--marinho);border-radius:var(--raio-m);padding:.7rem .9rem}
 .ideia-msg{background:var(--ok-fundo);border:2px solid var(--ok);border-radius:var(--raio-p);padding:.5rem .75rem;font-weight:800;margin:.6rem 0 0}
+
+/* cor por campanha (18/12): fundo = campanha (Planner rosa, Conteúdo verde, Testes azul claro);
+   a faixa grossa da esquerda mostra a situação. Na Sala, o post escolhido fica amarelo. */
+.dia button.p[style*="--cor"]{background:var(--cor)!important;color:var(--marinho);border-left-width:6px}
+.dia button.p.s-apr{border-left-color:#E0A800}
+.dia button.p.s-ok{border-left-color:#2FB56B}
+.dia button.p.s-pub{border-left-color:var(--marinho)}
+.dia button.p.s-nao{border-left-color:#9A98AE;color:var(--tinta-suave)}
+.dia button.p.teste{border-color:var(--marinho)}
+.post-l[style*="--cor"]{background:var(--cor)!important;border-left:6px solid var(--marinho);border-radius:var(--raio-p);padding:.4rem .5rem}
+.post-l.s-apr{border-left-color:#E0A800} .post-l.s-ok{border-left-color:#2FB56B} .post-l.s-nao{border-left-color:#9A98AE}
+.pilulas button[data-escolher]{background:var(--cor,var(--branco))}
+.pilulas button[data-escolher][aria-pressed="true"]{background:var(--sol);box-shadow:0 3px 0 var(--marinho)}
+.grupo-sala h3 .bolinha,.filtro-tipo .bolinha{display:inline-block;width:.75rem;height:.75rem;border-radius:50%;border:1.5px solid var(--marinho);margin-right:.35rem;vertical-align:-1px}
+.legenda-faixa i{width:.35rem;height:1rem;border:0;border-radius:.15rem}
+.legenda-faixa .f-apr{background:#E0A800} .legenda-faixa .f-ok{background:#2FB56B} .legenda-faixa .f-pub{background:var(--marinho)} .legenda-faixa .f-nao{background:#9A98AE}
+.campanha-escolha button{background:var(--cor)}
+.campanha-escolha button[aria-pressed="true"]{background:var(--sol);box-shadow:0 3px 0 var(--marinho)}
+.ideia.ideia--cor{background:color-mix(in srgb,var(--cor) 55%,var(--branco));border-left:8px solid var(--cor)}
+.chip-campanha{background:var(--cor,var(--branco));border-color:var(--marinho);color:var(--marinho)}
+.ideia.ideia--cor .chip-campanha{background:var(--cor)}
+.ped.ped--cor{border-left:8px solid var(--cor)}
+.ideias-decididas .ped.ped--cor{background:color-mix(in srgb,var(--cor) 45%,var(--branco))}

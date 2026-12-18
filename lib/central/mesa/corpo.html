@@ -91,8 +91,11 @@
     <div id="vista-semana" hidden>
       <div class="cartao"><div class="semana-lista" id="semana-lista"></div></div>
     </div>
-    <div class="legenda-cores" aria-label="Legenda das cores">
-      <span><i class="s-apr"></i>pra você aprovar</span><span><i class="s-ok"></i>aprovado ou agendado</span><span><i class="s-pub"></i>✓ publicado</span><span><i class="s-nao"></i>não saiu</span><span><i style="border-style:dashed"></i>dia livre</span>
+    <div class="legenda-cores" aria-label="Cor de cada campanha">
+      <span><i style="background:#F9C6DC"></i>Planner</span><span><i style="background:#BFEBCB"></i>Conteúdo</span><span><i style="background:#C9E9F6"></i>Testes</span><span><i style="border-style:dashed"></i>dia livre</span>
+    </div>
+    <div class="legenda-cores legenda-faixa" aria-label="Faixa da lateral: situação do post">
+      <span><i class="f-apr"></i>pra você aprovar</span><span><i class="f-ok"></i>aprovado ou agendado</span><span><i class="f-pub"></i>✓ publicado</span><span><i class="f-nao"></i>não saiu</span>
     </div>
   </div>
 </section>
@@ -113,6 +116,10 @@
           <button type="button" aria-pressed="true" data-modo="semana"><b>Planejar uma semana</b><span>Eu pesquiso a fundo e trago ideias novas, com o motivo de cada uma</span></button>
           <button type="button" aria-pressed="false" data-modo="mudar"><b>Mudar um post que já existe</b><span>Escolha o dia, marque o post e diga o que mudar nele inteiro</span></button>
         </div>
+      </div>
+      <div data-so="semana">
+        <p class="passo">Pra qual campanha?</p>
+        <div class="pilulas campanha-escolha" id="campanha-escolha" role="group" aria-label="Campanha do pedido"></div>
       </div>
       <div data-so="semana">
         <p class="passo">Pra qual semana?</p>
