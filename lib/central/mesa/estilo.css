@@ -412,12 +412,10 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 .ped.ped--cor{border-left:8px solid var(--cor)}
 .ideias-decididas .ped.ped--cor{background:color-mix(in srgb,var(--cor) 45%,var(--branco))}
 
-/* ícone do formato no calendário (18/12): desenho próprio, igual em qualquer celular */
-svg.fmt{width:1.35em;height:1.35em;flex:none;vertical-align:-.3em;padding:.14em;border-radius:.3em;color:#fff;background:var(--marinho)}
-svg.fmt-reel{background:var(--coral)}
-svg.fmt-carrossel{background:var(--azul)}
-svg.fmt-imagem{background:var(--sol);color:var(--marinho)}
-.dia button.p svg.fmt{margin-right:.3em}
+/* ícone do formato no calendário (18/12): figurinha gerada no Flow */
+img.fmt{width:1.7em;height:1.7em;flex:none;object-fit:contain;vertical-align:-.55em;display:inline-block}
+.dia button.p img.fmt{margin:-.25em .3em -.25em -.1em}
 .chip.chip-fmt{background:var(--branco);font-weight:800;display:inline-flex;align-items:center;gap:.3em}
+.chip-fmt img.fmt{width:1.6em;height:1.6em;margin:-.3em 0}
 .legenda-fmt span{display:inline-flex;align-items:center;gap:.35em;font-weight:800}
-.legenda-fmt svg.fmt{width:1.5em;height:1.5em}
+.legenda-fmt img.fmt{width:2.1em;height:2.1em}
