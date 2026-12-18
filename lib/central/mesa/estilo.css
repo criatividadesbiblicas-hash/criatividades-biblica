@@ -36,7 +36,7 @@ button,input,textarea,select{font:inherit;color:inherit}
 .topo .data{font-size:.8125rem;font-weight:800;color:var(--tinta-suave);text-align:right}
 /* abas */
 .abas{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--branco);border-top:var(--contorno) solid var(--marinho);padding-bottom:env(safe-area-inset-bottom,0px)}
-.abas ul{list-style:none;margin:0 auto;max-width:68rem;padding:0 max(8px,env(safe-area-inset-left,0px)) 0 max(8px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.abas ul{list-style:none;margin:0 auto;max-width:68rem;padding:0 max(8px,env(safe-area-inset-left,0px)) 0 max(8px,env(safe-area-inset-right,0px));display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .abas a{display:flex;flex-direction:column;align-items:center;gap:.1rem;padding:.45rem .2rem;text-decoration:none;color:var(--tinta-suave);font-weight:800;font-size:.75rem;position:relative;min-height:var(--nav-h);justify-content:center}
 .abas svg{width:1.5rem;height:1.5rem}
 .abas a[aria-current="page"]{color:var(--marinho)}
@@ -365,3 +365,26 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 .saiu a{color:var(--azul);font-weight:800}
 #sala-video video{width:min(100%,17rem);height:auto;border-radius:.8rem;border:2px solid var(--marinho);background:var(--marinho);display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* aba Reels */
+.reels-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem;margin-top:.8rem}
+.reel-item{display:grid;gap:.6rem;align-content:start}
+.reel-item video{display:block;width:100%;height:auto;aspect-ratio:9/16;max-height:28rem;object-fit:contain;background:var(--marinho);border-radius:.8rem;border:2px solid var(--marinho)}
+.reel-titulo{font-size:1rem;font-weight:900;line-height:1.25;margin-bottom:.2rem}
+.reel-bts{display:flex;gap:.45rem;flex-wrap:wrap}
+.reel-bts a.botao{text-decoration:none}
+.reel-leg summary{cursor:pointer;font-weight:800;color:var(--azul)}
+.reel-leg .legenda-texto{white-space:pre-wrap;max-height:16rem;overflow:auto;margin-top:.4rem;font-size:.875rem}
+.aviso-reel{font-size:.8125rem;font-weight:800;color:var(--atencao);background:var(--atencao-fundo);border-radius:.5rem;padding:.35rem .55rem}
+.estado-reel{font-size:.8125rem;font-weight:800}
+.estado-reel:empty{display:none}
+.reels-antigos{margin-top:1.4rem}
+.reels-antigos summary{cursor:pointer}
+@media (max-width:30rem){.abas a{font-size:.6875rem}.abas .ico{width:2.2rem}}
+
+/* listas limpas (18/12): o que já foi decidido ou feito fica numa caixa fechada */
+.ja-feitos{margin-top:.4rem}
+.ja-feitos > summary{cursor:pointer;font-weight:900;color:var(--marinho);display:flex;gap:.5rem;align-items:center}
+.ja-feitos > .pedidos{margin-top:.6rem}
+.ideias-decididas{margin-top:1rem;background:var(--branco);border:2px solid var(--marinho);border-radius:var(--raio-m);padding:.7rem .9rem}
+.ideia-msg{background:var(--ok-fundo);border:2px solid var(--ok);border-radius:var(--raio-p);padding:.5rem .75rem;font-weight:800;margin:.6rem 0 0}

@@ -16,6 +16,7 @@
   <li><a href="#calendario" data-aba="calendario"><span class="ico"><svg aria-hidden="true"><use href="#i-cal"/></svg></span>Calendário</a></li>
   <li><a href="#pedido" data-aba="pedido"><span class="ico"><svg aria-hidden="true"><use href="#i-pedido"/></svg></span>Pedido<span class="bolha" id="bolha-ideias" hidden></span></a></li>
   <li><a href="#aprovar" data-aba="aprovar"><span class="ico"><svg aria-hidden="true"><use href="#i-aprovar"/></svg></span>Aprovar<span class="bolha" id="bolha-aprovar" hidden></span></a></li>
+  <li><a href="#reels" data-aba="reels"><span class="ico"><svg aria-hidden="true"><use href="#i-reel"/></svg></span>Reels</a></li>
   <li><a href="#feed" data-aba="feed"><span class="ico"><svg aria-hidden="true"><use href="#i-feed"/></svg></span>Feed</a></li>
 </ul></nav>
 
@@ -159,6 +160,7 @@
       <h2 class="titulo-secao">O que você me pediu</h2>
       <div class="legenda-cores" aria-label="Legenda das cores"><span><i class="s-apr"></i>em andamento</span><span><i class="s-ok"></i>pronto</span><span><i class="s-nao"></i>não deu certo</span></div>
       <div class="pedidos" id="pedidos"></div>
+      <details class="ja-feitos" id="caixa-feitos"><summary>Já feitos <span class="chip" id="cont-feitos">0</span></summary><div class="pedidos" id="pedidos-feitos"></div></details>
     </div>
 
     <div id="bloco-ideias"></div>
@@ -258,6 +260,22 @@
       <p class="mudo">Posts já aprovados que só precisam de dia e horário. Toque em Abrir pra ver o post inteiro e escolher quando ele sai.</p>
       <div class="prontos" id="prontos"></div>
     </div>
+  </div>
+</section>
+
+<!-- ============ REELS ============ -->
+<section class="tela" id="tela-reels" aria-labelledby="h-reels" hidden>
+  <div class="faixa f-agua"><div class="miolo">
+    <div><h1 class="letreiro" id="h-reels">Seus <span class="sol">reels</span></h1>
+    <p class="frase">Baixe o vídeo e copie a legenda pra postar você mesma no Instagram, com a música em alta que quiser.</p></div>
+    <div class="fig"><img src="/central-mesa/biblinho-pensando.webp" alt="" width="1000" height="1000"><svg class="giz" aria-hidden="true" preserveAspectRatio="none"><use href="#giz"/></svg></div>
+  </div></div>
+  <div class="miolo secao">
+    <div class="pilulas filtro-tipo" role="group" aria-label="Mostrar por campanha"></div>
+    <h2 class="titulo-secao">Pra postar <span class="chip chip--atencao" id="cont-reels">0</span></h2>
+    <p class="mudo">Depois de postar no Instagram, toque em <b>Eu postei</b>: assim o vídeo não sai de novo sozinho.</p>
+    <div class="reels-lista" id="reels-postar"></div>
+    <details class="cartao reels-antigos"><summary class="titulo-secao">Já publicados</summary><div class="reels-lista" id="reels-publicados"></div></details>
   </div>
 </section>
 
