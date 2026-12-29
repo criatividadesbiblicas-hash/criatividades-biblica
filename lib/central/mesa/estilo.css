@@ -331,7 +331,7 @@ dialog.painel-pronto::backdrop{background:rgb(29 26 79 / .6)}
 .ig-grade img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
 .ig-grade.inteiro img{aspect-ratio:4/5}
 .ig-grade button:focus-visible{outline:3px solid var(--azul);outline-offset:-3px}
-.ig-grade .proximo::after{content:"";position:absolute;inset:0;border:.3em solid var(--sol);box-shadow:inset 0 0 0 .45em var(--marinho);pointer-events:none}
+/* sem moldura nos aprovados (29/12): ela cobria a borda e atrapalhava ver a cor; só a etiqueta com a data */
 .ig-grade .selo{position:absolute;left:.55em;bottom:.55em;z-index:1;background:var(--sol);border:.1em solid var(--marinho);border-radius:999px;font-size:.68em;font-weight:900;padding:0 .5em;color:var(--marinho)}
 .ig-grade .reel{position:absolute;right:.4em;top:.4em;width:1.2em;height:1.2em;color:#fff;filter:drop-shadow(0 1px 1px rgb(0 0 0 / .6))}
 /* Mesa no ar (26/11) */
