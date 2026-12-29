@@ -2,6 +2,7 @@
 import { cookies } from "next/headers";
 import { COOKIE, sessaoValida } from "@/lib/central/sessao";
 import { estadoMesa, acaoMesa } from "@/lib/central/mesa";
+import { VERSAO } from "@/lib/central/mesa/pagina.gerado";
 
 export const dynamic = "force-dynamic";
 const json = (d, status = 200) => Response.json(d, { status, headers: { "cache-control": "no-store" } });
@@ -11,7 +12,7 @@ export async function GET() {
   if (!(await sessaoOk())) return json({ erro: "Entre na Central de novo." }, 401);
   try {
     const estado = await estadoMesa();
-    return json(estado, estado.erro ? 503 : 200);
+    return json({ ...estado, versao: VERSAO }, estado.erro ? 503 : 200);
   } catch {
     return json({ erro: "Não consegui ler a Mesa agora. Tente de novo em instantes." }, 503);
   }
