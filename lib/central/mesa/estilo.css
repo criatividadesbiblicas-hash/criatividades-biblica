@@ -419,3 +419,15 @@ img.fmt{width:1.7em;height:1.7em;flex:none;object-fit:contain;vertical-align:-.5
 .chip-fmt img.fmt{width:1.6em;height:1.6em;margin:-.3em 0}
 .legenda-fmt span{display:inline-flex;align-items:center;gap:.35em;font-weight:800}
 .legenda-fmt img.fmt{width:2.1em;height:2.1em}
+
+/* "Ver no feed": post em teste na grade (29/12) */
+.ver-feed{margin-top:.5rem}
+[data-ver-feed][hidden],.prova-feed[hidden]{display:none}
+.prova-feed{display:grid;gap:.6rem;width:100%;scroll-margin-top:8.5rem}
+.prova-dia{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;font-weight:800}
+.prova-dia input{font:inherit;font-weight:800;color:var(--marinho);background:var(--branco);border:2px solid var(--marinho);border-radius:var(--raio-p);padding:.35rem .6rem;min-height:2.75rem}
+.prova-bts{display:flex;flex-wrap:wrap;gap:.5rem}
+.ig-grade .provando .selo{background:var(--coral);border-color:#fff;color:#fff;box-shadow:0 0 0 2px var(--marinho)}
+/* durante o teste some o topo do perfil, pra grade ficar logo abaixo do quadro */
+.em-prova .cel-barra,.em-prova .ig-topo,.em-prova .ig-perfil,.em-prova .ig-abas{display:none}
+@media (max-width:56rem){.em-prova .feed-ctrl{display:none} .prova-feed{padding:.8rem;gap:.45rem;scroll-margin-top:4.6rem}}

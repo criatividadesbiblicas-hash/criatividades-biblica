@@ -192,7 +192,7 @@
       <div class="cartao" style="display:grid;gap:.6rem">
         <div class="cab-post">
           <div><h2 class="titulo-secao" style="font-size:1.2rem" id="sala-titulo"></h2>
-          <p class="mudo" id="sub-post"></p><p class="mudo" id="sala-status" hidden></p><div id="sala-etiqueta" class="etiqueta-linha"></div></div>
+          <p class="mudo" id="sub-post"></p><p class="ver-feed"><button class="botao botao--p" type="button" data-ver-feed>Ver no feed</button></p><p class="mudo" id="sala-status" hidden></p><div id="sala-etiqueta" class="etiqueta-linha"></div></div>
           <span class="chip chip--atencao" id="cont-cards"></span>
         </div>
         <div class="progresso" aria-hidden="true"><i id="barra-prog"></i></div>
@@ -259,6 +259,7 @@
       <div class="cartao final">
         <p class="mensagem" id="msg-final" aria-live="polite">Gostou? Aprove tudo de uma vez. Se só um card precisa de ajuste, aprove os outros e mande o ajuste dele.</p>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+          <button class="botao botao--p" type="button" data-ver-feed>Ver no feed</button>
           <button class="botao botao--p" type="button" id="sala-tirar">Tirar a data</button>
           <button class="botao botao--p botao--rejeitar" type="button" id="sala-rejeitar">Rejeitar</button>
           <button class="botao botao--sol" type="button" id="aprovar-tudo">Aprovar tudo e escolher o dia</button>
@@ -299,6 +300,7 @@
   <div class="miolo secao">
     <div class="feed-wrap">
       <div class="feed-col">
+        <div class="cartao prova-feed" id="prova-feed" hidden></div>
         <div class="feed-ctrl">
           <div class="alterna" role="group" aria-label="Como ver a grade">
             <button type="button" aria-pressed="true" data-grade="ig">Como o Instagram mostra</button>
@@ -324,9 +326,9 @@
       </div>
       <div class="cartao" style="display:grid;gap:.7rem">
         <h2 class="titulo-secao">Aprovados, na ordem em que saem</h2>
-        <p class="mudo">Na grade, os aprovados têm a data numa etiqueta amarela. Os sem etiqueta já estão no Instagram. O que ainda espera a sua aprovação não entra.</p>
+        <p class="mudo">Na grade, os aprovados têm a data numa etiqueta amarela. Os sem etiqueta já estão no Instagram. O que ainda espera a sua aprovação só entra se você testar.</p>
         <div id="proximos-feed" class="prateleira"></div>
-        <p class="mudo">A conferência automática da cor da capa contra as vizinhas entra na próxima etapa. Por enquanto, olhe a grade aqui do lado antes de aprovar a capa.</p>
+        <p class="mudo">Quer saber se a cor combina antes de aprovar? Na aba Aprovar, abra o post e toque em Ver no feed.</p>
       </div>
     </div>
   </div>
